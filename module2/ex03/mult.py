@@ -8,4 +8,9 @@ res = x * y
 
 print(f"{x} x {y} = {res}")
 
-print("The result is " + ("positive" if res > 0 else "negative") + (" and negative" if res == 0 else "") + ".")
+print(
+    "The result is "
+    + ("positive" if res > 0 else "negative")
+    + (" and positive" if res == 0 else "")
+    + "."
+)
