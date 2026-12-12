@@ -7,4 +7,5 @@ print("Thank you!")
 
 ops = ["+", "-", "/", "*"]
 
-for op in ops: print(f"{x} {op} {y} = {int(eval(f'{x}{op}{y}'))}")
+for op in ops: 
+    print(f"{x} {op} {y} = {int(eval(f'{x}{op}{y}'))}")
