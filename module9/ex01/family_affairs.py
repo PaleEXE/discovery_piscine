@@ -2,7 +2,7 @@
 
 
 def find_the_redheads(names):
-    return [first for first, last in names.items() if last == "red"]
+    return list(filter(lambda name: names[name] == "red", names))
 
 
 dupont_family = {
