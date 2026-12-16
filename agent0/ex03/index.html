@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Newsroom — Front Page</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .editions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .edition-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .editions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">AI-Generated Press</p>
+            <h1 class="publication-name">The Newsroom</h1>
+            <p class="publication-tagline">Powered by prompts. Written by you.</p>
+        </div>
+    </header>
+
+    <div class="editions-grid">
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Breaking News</span>
+                <span class="article-date" id="article-date-serious"></span>
+            </div>
+            <p class="edition-label">Serious Edition</p>
+            <div class="article-body">
+                            <h2>Blackout Jam Lights Up Amman's Indie Scene</h2>
+            <p>When the lights flickered off at midnight in downtown Amman, the 12‑hour indie game jam at Café Al‑Mamlaka turned from a coding sprint into a literal test of the theme “power outage.” Thirty students and hobbyists, armed with laptops, sketchpads and a sudden flash of phone light, raced against the sunrise to prove that creativity can thrive in the dark. The unexpected blackout became the most vivid prototype for the night’s competition.</p>
+            <p>Organizers from the Amman Game Lab set the rules at 7 p.m.: teams of up to four must deliver a playable game by 7 a.m., all built around the central concept of a power failure. The café’s cramped back room filled quickly with the hum of processors, the clatter of keyboards, and the occasional sigh of a coder hitting a snag. By 11:45 p.m., eight teams had polished their core mechanics, when the neighborhood’s grid finally gave way, plunging the block into a 20‑minute silence.</p>
+            <p>Instead of panic, the darkness sparked a spontaneous collaboration. Participants swapped phones, casting narrow beams onto paper maps, and re‑sketched level layouts by hand. “We literally had to imagine the game’s shadows without any shadows on the screen,” laughed Lina, a third‑year computer science student. The improvised sketches fed directly into the final builds, giving the prototypes a raw, atmospheric edge that many later praised.</p>
+            <p>When dawn painted the sky over the café’s open windows, seven teams presented functional demos. The judges—local indie developers and a professor from the University of Jordan—were impressed by the range, from a horror‑survival runner to a narrative-driven visual novel. The top prize went to a two‑person team of first‑year students, Omar and Yara, whose minimalist puzzle game forced players to navigate a city map that darkened with each wrong move, mirroring the real blackout they’d just endured.</p>
+            <p>“It felt like the city itself was our playtester,” Omar said, eyes still bright despite the early hour, “and that’s the kind of authentic feedback we can’t script.”</p>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-meta">
+                <span class="article-section">Satirical Section</span>
+                <span class="article-date" id="article-date-satirical"></span>
+            </div>
+            <p class="edition-label">Satirical Edition</p>
+            <div class="article-body">
+                            <h2>Local Café Hosts 12‑Hour Game Jam; Power Outage Provides Unrequested Realism</h2>
+            <p>Last Friday evening, a modest café in downtown Amman opened its doors to a dozen‑hour experiment in forced creativity. Thirty students and hobbyists gathered to obey the arbitrary command to build a playable game from scratch on the theme “power outage” before sunrise.</p>
+            <p>The organizers, apparently unaware that the theme might have practical implications, set a 12‑hour deadline that coincided conveniently with the city’s nightly power schedule. Around midnight, the neighborhood’s electricity failed for precisely twenty minutes, compelling participants to rely on the soft glow of phone flashlights for any semblance of visual reference.</p>
+            <p>Undeterred, the contestants sketched level designs in the dim light, whispered code snippets, and occasionally checked the café’s wall clock to confirm that time was indeed passing. By morning, seven teams managed to produce working prototypes, a statistic that the event’s sponsors noted with the same enthusiasm reserved for quarterly sales reports.</p>
+            <p>The ultimate victors were a two‑person team of first‑year students whose puzzle game directly mimicked the real blackout they had endured. Their submission, praised for its “authenticity” and “minimalist lighting design,” secured the top spot in a competition where the only real power source was, apparently, the participants’ willingness to keep going.</p>
+            <p>“It was inspiring to see how a genuine power outage could double as a design constraint,” said one of the winners, gesturing toward the now‑recharged café lights.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>Agentic 0x0 &mdash; Hello, World! &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const opts = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        const dateStr = new Date().toLocaleDateString("en-GB", opts);
+        document.getElementById("article-date-serious").textContent   = dateStr;
+        document.getElementById("article-date-satirical").textContent = dateStr;
+    </script>
+
+</body>
+</html>
