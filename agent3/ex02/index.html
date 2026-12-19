@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Emails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">Sales Outreach</p>
+            <h1 class="publication-name">Prospect Emails</h1>
+            <p class="publication-tagline">Data-driven. Personal. Actually sent.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="emails-list">
+                    <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Subject: Streamline MediCare’s patient data before Q3 audit</p>
+            <p>Hello Sophie,</p>
+            <p>MediCare’s 120 staff still rely on Excel and paper records, creating heavy manual workload.</p>
+            <p>A centralized system can cut those tasks and help you meet the Q3 audit deadline.</p>
+            <p>Let’s schedule a quick 15‑minute demo to show how it fits your current workflow.</p>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 3x0 &mdash; Feed the Machine &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const list = document.querySelector(".emails-list");
+        if (list && list.children.length === 0) {
+            list.innerHTML = '<p class="empty-state">Run outreach.py to see outreach emails here.</p>';
+        }
+    </script>
+</body>
+</html>

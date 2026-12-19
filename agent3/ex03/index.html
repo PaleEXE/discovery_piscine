@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Emails</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .container { max-width: 1240px; }
+        .versions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.2rem;
+            align-items: start;
+        }
+        .version-col .section-title { margin-top: 0; }
+        @media (max-width: 960px) {
+            .versions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">Sales Outreach</p>
+            <h1 class="publication-name">Prospect Emails</h1>
+            <p class="publication-tagline">Data-driven. Personal. Actually sent.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="versions-grid">
+            <section class="version-col">
+                <h2 class="section-title">Version 1 &mdash; Original Emails</h2>
+                <div class="emails-list">
+                            <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Subject: Quick fix for MediCare’s Q3 audit prep</p>
+            <br>
+            <p>Hello Sophie,</p>
+            <br>
+            <p>I saw MediCare Solutions is still using Excel and paper for patient records and needs a centralized system before the Q3 audit. Our platform could help reduce that manual workload and keep data audit‑ready.</p>
+            <br>
+            <p>Can we hop on a 15‑minute call this week to explore how it fits your team?</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Subject: Quick chat about real‑time site visibility for BuildRight</p>
+            <br>
+            <p>Hello Marcus,</p>
+            <br>
+            <p>I saw BuildRight runs 12 sites with 340 staff, still using WhatsApp and printed schedules. That can leave incident reports lagging and no real‑time visibility.</p>
+            <br>
+            <p>What did you find lacking in the two competitors you evaluated last year?</p>
+            <br>
+            <p>Let’s hop on a 15‑minute call this week to explore a solution that fits your current tools.</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Subject: Quick question about your team’s priorities</p>
+            <br>
+            <p>Hello,</p>
+            <br>
+            <p>I noticed we don’t have the full details on your setup. Could you share what challenge your team is looking to tackle right now?</p>
+            <br>
+            <p>Let’s hop on a brief call this week to explore how we might help.</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+                </div>
+            </section>
+
+            <section class="version-col">
+                <h2 class="section-title">Version 2 &mdash; Data Uncertainty Handling</h2>
+                <div class="emails-list">
+                            <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Subject: Quick fix for MediCare’s Q3 audit prep</p>
+            <br>
+            <p>Hello Sophie,</p>
+            <br>
+            <p>From what I have on file, MediCare Solutions has 120 employees still using Excel and paper for patient records. If your team is still looking for a centralized data system before the Q3 audit, I’d love to discuss how we can help reduce the manual workload.</p>
+            <br>
+            <p>Can we schedule a brief call this week to explore options?</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Subject: Quick chat about real‑time site visibility for BuildRight</p>
+            <br>
+            <p>Hello Marcus,</p>
+            <br>
+            <p>From what I have on file, BuildRight runs 12 active sites and relies on WhatsApp groups and printed schedules. I understand you evaluated two competitors last year but didn’t move forward—what specifically fell short for you?</p>
+            <br>
+            <p>If real‑time visibility and faster incident reporting are still priorities, could we schedule a brief call this week to explore options?</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Subject: Quick question about your current challenges</p>
+            <br>
+            <p>Hello,</p>
+            <br>
+            <p>Your inquiry came through but we don’t have details on your company or tools.</p>
+            <p>What specific problem is your team looking to solve right now?</p>
+            <br>
+            <p>Let me know, and we can set up a brief call this week.</p>
+            <br>
+            <p>Best,</p>
+            <p>[Your Name]</p>
+        </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 3x0 &mdash; Feed the Machine &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll(".emails-list").forEach(function (list) {
+            if (list.children.length === 0) {
+                list.innerHTML = '<p class="empty-state">Run outreach.py to see outreach emails here.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
