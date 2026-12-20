@@ -14,15 +14,19 @@ class Simulation:
         self.temp_inside = start_temp
         self.temp_min = temp_min
         self.temp_max = temp_max
+        self.temp_update(start_temp)
 
     def get_heater_state(self) -> HeaterState:
+        if (
+            self.temp_min < self.temp_inside - 0.25
+            and self.temp_inside + 0.25 < self.temp_max
+        ):
+            return HeaterState.NOTHING
+
         if self.temp_inside - 0.25 <= self.temp_min:
             return HeaterState.HEATING
 
-        if self.temp_inside + 0.25 >= self.temp_max:
-            return HeaterState.COOLING
-
-        return HeaterState.NOTHING
+        return HeaterState.COOLING
 
     def temp_update(self, temp_outside):
         state = self.get_heater_state()
@@ -32,7 +36,7 @@ class Simulation:
         else:
             self.temp_inside += state.value
 
-        print(f"{temp_outside:2.2f} - {state.name.lower()} - {self.temp_inside:2.2f}")
+        print(f"{temp_outside:5.2f} - {state.name.lower()} - {self.temp_inside:5.2f}")
 
 
 def main() -> int:

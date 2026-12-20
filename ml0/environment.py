@@ -47,7 +47,7 @@ def main() -> int:
 
         print(temp, flush=True)
         half_hour = (half_hour + 1) % 48
-        sleep(0.05)
+        sleep(1)
 
     return 0
 
