@@ -1,118 +1,655 @@
 /* ============================================================
-   Dashboard styles for Agentic 4x0 - Make It Yours
-   Built on the provided base dashboard palette and typography
+   Deadlock: Lady Geist Inspired Theme — Agentic 4x0
+   Dark Aristocratic Gothic · Deep Burgundy · Blood Red · Antique Gold
    ============================================================ */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 :root {
-    --font-serif:  Georgia, "Times New Roman", Times, serif;
-    --font-sans:   "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --color-ink:       #1a1a1a;
-    --color-ink-light: #666;
-    --color-rule:      #e0e0e0;
-    --color-accent:    #2d3a8c;
-    --color-soft:      #eef0fa;
-    --color-bg:        #f5f6fb;
-    --color-card:      #ffffff;
-    --space-sm: .8rem; --space-md: 1.6rem; --space-lg: 3.2rem;
-    --max-width: 1000px;
+    /* Core Palette */
+    --burgundy: #3B101D;
+    --burgundy-deep: #240A12;
+    --blood-red: #8F1D32;
+    --crimson: #C02F46;
+    --muted-rose: #A65C68;
+    --near-black: #100D12;
+    --charcoal: #1B171D;
+    --charcoal-raised: #221D25;
+    --antique-gold: #B69A68;
+    --pale-ivory: #D8CBB9;
+
+    /* Derived Tokens */
+    --gold-hairline: rgba(182, 154, 104, 0.26);
+    --gold-border: rgba(182, 154, 104, 0.42);
+    --burgundy-border: rgba(143, 29, 50, 0.48);
+    --crimson-glow: rgba(192, 47, 70, 0.18);
+    --ivory-dim: rgba(216, 203, 185, 0.74);
+
+    /* Single Unified Typography */
+    --font-main: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+    --font-serif: var(--font-main);
+    --font-sans: var(--font-main);
+    --font-mono: var(--font-main);
+
+    --max-width: 1220px;
 }
 
-html { font-size: 16px; }
-body {
-    background: var(--color-bg); color: var(--color-ink);
-    font-family: var(--font-sans); line-height: 1.65;
-    min-height: 100vh; display: flex; flex-direction: column;
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
+
+@keyframes subtleAura {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
+}
+
+body {
+    background-color: var(--near-black);
+    background-image:
+        radial-gradient(ellipse at 15% 0%, rgba(59, 16, 29, 0.55), transparent 52%),
+        radial-gradient(ellipse at 88% 12%, rgba(143, 29, 50, 0.16), transparent 46%),
+        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 0L72 36L36 72L0 36Z' fill='none' stroke='%23B69A68' stroke-opacity='0.045' stroke-width='1'/%3E%3Ccircle cx='36' cy='36' r='1.2' fill='%23B69A68' fill-opacity='0.06'/%3E%3C/svg%3E");
+    color: var(--pale-ivory);
+    font-family: var(--font-main);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   Atmospheric Background Voice Lines (Lady Geist)
+   ============================================================ */
+
+.voice-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.voice-line {
+    position: absolute;
+    font-family: var(--font-main);
+    font-style: italic;
+    letter-spacing: 0.08em;
+    color: var(--pale-ivory);
+    opacity: 0.045;
+    white-space: nowrap;
+}
+
+.vl-1  { top: 7%;  left: 2%;   font-size: 2rem;   transform: rotate(-3deg); }
+.vl-2  { top: 15%; right: 3%;  font-size: 1.75rem; color: var(--antique-gold); opacity: 0.05; transform: rotate(2deg); }
+.vl-3  { top: 24%; left: 18%;  font-size: 1.65rem; color: var(--crimson); opacity: 0.05; transform: rotate(-1.5deg); }
+.vl-4  { top: 32%; right: 12%; font-size: 2.3rem;  transform: rotate(1.5deg); }
+.vl-5  { top: 41%; left: 3%;   font-size: 1.9rem;  color: var(--antique-gold); opacity: 0.048; transform: rotate(-2deg); }
+.vl-6  { top: 50%; right: 2%;  font-size: 2.1rem;  color: var(--crimson); opacity: 0.055; transform: rotate(-2.5deg); }
+.vl-7  { top: 58%; left: 14%;  font-size: 1.8rem;  transform: rotate(1deg); }
+.vl-8  { top: 66%; right: 16%; font-size: 1.7rem;  color: var(--antique-gold); opacity: 0.045; transform: rotate(-1.5deg); }
+.vl-9  { top: 74%; left: 4%;   font-size: 2.05rem; color: var(--crimson); opacity: 0.05; transform: rotate(2deg); }
+.vl-10 { top: 82%; right: 4%;  font-size: 1.85rem; transform: rotate(-1.5deg); }
+.vl-11 { top: 89%; left: 20%;  font-size: 1.7rem;  color: var(--antique-gold); opacity: 0.048; transform: rotate(1deg); }
+.vl-12 { top: 94%; right: 18%; font-size: 1.95rem; transform: rotate(-2deg); }
+
+.site-nav,
+.site-header,
+.workspace,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================================
+   Navigation — Gothic-inspired, understated active states
+   ============================================================ */
+
+.site-nav {
+    background: rgba(16, 13, 18, 0.94);
+    border-bottom: 1px solid var(--gold-hairline);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.nav-sigil {
+    width: 10px;
+    height: 10px;
+    background: var(--blood-red);
+    border: 1px solid var(--antique-gold);
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+.nav-title {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pale-ivory);
+}
+
+.nav-sep {
+    color: var(--antique-gold);
+}
+
+.nav-sub {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-rose);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-link {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ivory-dim);
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.nav-link:hover,
+.nav-link-active {
+    color: var(--pale-ivory);
+    border-bottom-color: var(--crimson);
+}
+
+.nav-identity {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--antique-gold);
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy-border);
+    padding: 0.22rem 0.65rem;
+}
+
+/* ============================================================
+   Aristocratic Header
+   ============================================================ */
 
 .site-header {
-    background: var(--color-accent); color: #fff;
-    padding: var(--space-lg) var(--space-md); text-align: center;
+    position: relative;
+    background: linear-gradient(180deg, rgba(59, 16, 29, 0.62) 0%, rgba(27, 23, 29, 0.92) 72%, var(--near-black) 100%);
+    border-bottom: 1px solid var(--gold-hairline);
+    padding: 3rem 1.5rem 2.75rem;
+    overflow: hidden;
 }
-.header-inner { max-width: var(--max-width); margin: 0 auto; }
-.your-name {
-    font-size: .7rem; font-weight: 700; letter-spacing: .15em;
-    text-transform: uppercase; opacity: .7; margin-bottom: .4rem;
-}
-.dashboard-title {
-    font-family: var(--font-serif); font-size: 2.6rem;
-    font-weight: 700; letter-spacing: -.02em; margin-bottom: .4rem;
-}
-.tagline { font-size: .9rem; opacity: .75; font-style: italic; }
 
-.container {
-    flex: 1; max-width: var(--max-width);
-    margin: var(--space-lg) auto; padding: 0 var(--space-md);
-    width: 100%; display: flex; flex-direction: column; gap: var(--space-lg);
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(192, 47, 70, 0.14), transparent 60%);
+    pointer-events: none;
+    animation: subtleAura 8s ease-in-out infinite;
+}
+
+.header-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ornament-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+}
+
+.rule-line {
+    width: 90px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--antique-gold), transparent);
+}
+
+.rule-diamond {
+    width: 9px;
+    height: 9px;
+    background: var(--blood-red);
+    border: 1px solid var(--antique-gold);
+    transform: rotate(45deg);
+}
+
+.your-name {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--antique-gold);
+    margin-bottom: 0.55rem;
+}
+
+.dashboard-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pale-ivory);
+    margin-bottom: 0.65rem;
+}
+
+.tagline {
+    font-size: 1rem;
+    color: var(--ivory-dim);
+    max-width: 680px;
+    margin: 0 auto 1.85rem;
+}
+
+.header-metrics {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(150px, auto));
+    border: 1px solid var(--gold-hairline);
+    background: rgba(16, 13, 18, 0.72);
+}
+
+.metric-cell {
+    padding: 0.7rem 1.35rem;
+    border-right: 1px solid var(--gold-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: left;
+}
+
+.metric-cell:last-child {
+    border-right: none;
+}
+
+.metric-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-rose);
+}
+
+.metric-value {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--antique-gold);
+}
+
+/* ============================================================
+   Structured 2-Column Workspace
+   ============================================================ */
+
+.workspace {
+    flex: 1;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 2.5rem auto 3.5rem;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 2.2rem;
+    align-items: start;
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--gold-hairline);
+    position: relative;
+}
+
+.section-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 72px;
+    height: 2px;
+    background: var(--crimson);
 }
 
 .section-title {
-    font-size: 1.1rem; font-weight: 700; color: var(--color-accent);
-    margin-bottom: var(--space-md); padding-bottom: .4rem;
-    border-bottom: 2px solid var(--color-accent);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pale-ivory);
 }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: var(--space-sm);
+.section-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--antique-gold);
 }
+
+/* ============================================================
+   Sidebar — Deep Burgundy Surfaces & Elegant Separators
+   ============================================================ */
+
+.skills-sidebar {
+    background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+    border: 1px solid var(--gold-hairline);
+    padding: 1.4rem;
+    position: sticky;
+    top: 4.6rem;
+    scroll-margin-top: 5.2rem;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-sidebar.is-focused,
+.tool-card.is-focused {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 1px var(--crimson), 0 0 28px rgba(192, 47, 70, 0.32);
+}
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+}
+
 .skill-item {
-    background: var(--color-card);
-    border: 1px solid var(--color-rule);
-    border-left: 4px solid var(--color-accent);
-    padding: .85rem 1rem;
-    display: flex; flex-direction: column; gap: .45rem;
-}
-.skill-tag {
-    align-self: flex-start;
-    background: var(--color-soft); color: var(--color-accent);
-    font-size: .75rem; font-weight: 700; padding: .2rem .6rem;
-    border-radius: 4px; border: 1px solid var(--color-accent);
-}
-.skill-desc {
-    font-size: .84rem; color: var(--color-ink-light); line-height: 1.5;
+    padding: 0.95rem 0.85rem;
+    border-bottom: 1px solid rgba(182, 154, 104, 0.16);
+    border-left: 2px solid transparent;
+    transition: background-color 0.24s ease, border-left-color 0.24s ease;
 }
 
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-    gap: var(--space-md);
+.skill-item:last-child {
+    border-bottom: none;
 }
+
+.skill-item:hover {
+    background: rgba(16, 13, 18, 0.36);
+    border-left-color: var(--antique-gold);
+}
+
+.skill-item-active {
+    background: rgba(16, 13, 18, 0.42);
+    border-left-color: var(--crimson);
+}
+
+.skill-item-active:hover {
+    border-left-color: var(--crimson);
+    background: rgba(143, 29, 50, 0.22);
+}
+
+.skill-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+}
+
+.skill-roman {
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--antique-gold);
+    border: 1px solid var(--gold-hairline);
+    background: rgba(16, 13, 18, 0.55);
+    min-width: 1.65rem;
+    text-align: center;
+    padding: 0.05rem 0.25rem;
+}
+
+.skill-item-active .skill-roman {
+    border-color: var(--crimson);
+    color: var(--pale-ivory);
+    background: var(--blood-red);
+}
+
+.skill-tag {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--pale-ivory);
+}
+
+.skill-desc {
+    font-size: 0.82rem;
+    color: var(--ivory-dim);
+    line-height: 1.55;
+}
+
+/* ============================================================
+   Tool Cards — Sharp Rectangular Edges, Layered Dark Charcoal
+   ============================================================ */
+
+.tools-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.65rem;
+}
+
 .tool-card {
-    background: var(--color-card); border: 1px solid var(--color-rule);
-    border-top: 4px solid var(--color-accent); padding: var(--space-md);
+    position: relative;
+    scroll-margin-top: 5.2rem;
+    background: linear-gradient(180deg, var(--charcoal-raised) 0%, var(--charcoal) 100%);
+    border: 1px solid var(--gold-hairline);
+    border-top: 3px solid var(--blood-red);
+    padding: 1.6rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.tool-header { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+
+/* Subtle Victorian Corner Accents */
+.tool-card::before,
+.tool-card::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--antique-gold);
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+}
+
+.tool-card::before {
+    bottom: 6px;
+    left: 6px;
+    border-width: 0 0 1px 1px;
+}
+
+.tool-card::after {
+    bottom: 6px;
+    right: 6px;
+    border-width: 0 1px 1px 0;
+}
+
+.tool-card:hover {
+    border-color: var(--gold-border);
+    border-top-color: var(--crimson);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 24px var(--crimson-glow);
+}
+
+.tool-card:hover::before,
+.tool-card:hover::after {
+    opacity: 1;
+}
+
+.tool-header {
+    margin-bottom: 1.15rem;
+}
+
+.tool-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+}
+
 .tool-number {
-    font-size: .65rem; font-weight: 700; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--color-accent);
-    background: var(--color-soft); padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pale-ivory);
+    background: var(--blood-red);
+    border: 1px solid var(--crimson);
+    padding: 0.15rem 0.6rem;
 }
-.tool-name { font-size: 1rem; font-weight: 700; }
-.tool-description { font-size: .85rem; color: var(--color-ink-light); margin-bottom: var(--space-md); }
-.tool-output { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
-.tool-output p { font-size: .9rem; line-height: 1.75; margin-bottom: .45rem; }
-.tool-output p:last-child { margin-bottom: 0; }
+
+.tool-script {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--antique-gold);
+    letter-spacing: 0.06em;
+}
+
+.tool-name {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--pale-ivory);
+    margin-bottom: 0.35rem;
+}
+
+.tool-description {
+    font-size: 0.9rem;
+    color: var(--muted-rose);
+}
+
+/* Tool Output Container */
+.tool-output {
+    background: var(--near-black);
+    border: 1px solid rgba(182, 154, 104, 0.2);
+    border-left: 3px solid var(--burgundy);
+    padding: 1.25rem 1.35rem;
+}
+
+.tool-output p {
+    font-size: 0.93rem;
+    color: var(--pale-ivory);
+    line-height: 1.72;
+    margin-bottom: 0.45rem;
+}
+
+.tool-output p:last-child {
+    margin-bottom: 0;
+}
+
 .tool-output .output-heading {
-    font-weight: 700; color: var(--color-accent);
-    margin-top: .75rem; margin-bottom: .25rem;
+    font-family: var(--font-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--antique-gold);
+    margin-top: 0.95rem;
+    margin-bottom: 0.3rem;
 }
-.tool-output .output-heading:first-child { margin-top: 0; }
+
+.tool-output .output-heading:first-child {
+    margin-top: 0;
+}
+
 .tool-output .output-item {
-    padding-left: .65rem;
-    border-left: 2px solid var(--color-soft);
+    padding-left: 0.85rem;
+    border-left: 1px solid rgba(192, 47, 70, 0.45);
+    color: var(--pale-ivory);
 }
-.empty-state { color: var(--color-ink-light); font-style: italic; font-size: .85rem; }
+
+.empty-state {
+    color: var(--muted-rose);
+    font-style: italic;
+    font-size: 0.88rem;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
 
 .site-footer {
-    text-align: center; padding: var(--space-md);
-    border-top: 1px solid var(--color-rule);
-    font-size: .7rem; color: var(--color-ink-light);
+    text-align: center;
+    padding: 1.35rem 1.5rem;
+    border-top: 1px solid var(--gold-hairline);
+    background: var(--charcoal);
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-rose);
 }
 
-@media (max-width: 600px) {
-    .dashboard-title { font-size: 1.8rem; }
-    .tools-grid { grid-template-columns: 1fr; }
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 980px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+    .skills-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 680px) {
+    .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .dashboard-title {
+        font-size: 2.15rem;
+    }
+    .header-metrics {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+    .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--gold-hairline);
+    }
+    .metric-cell:last-child {
+        border-bottom: none;
+    }
 }

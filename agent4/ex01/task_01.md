@@ -4,7 +4,7 @@
 Study Note Distiller
 
 ## Context
-Every week during my studies and coding projects at 42 Amman, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those rough notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
+Every week during my studies and coding projects at 42 Irbid, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those rough notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
 
 ## Input
 A block of raw, unstructured study notes pasted or typed by the user (multi-line plain text covering a topic, lecture, technical concept, or project specification).
@@ -69,4 +69,4 @@ Requirements:
 It took 2 iterations to get `tool_01.py` working cleanly. In the first version, the script used a relative path `"dashboard/index.html"` that failed whenever I ran the script from a parent directory, and `re.sub` broke if the AI response contained backslashes; in the second iteration, I resolved `dashboard/index.html` relative to `os.path.dirname(os.path.abspath(__file__))`, wrapped the `re.sub` replacement in a lambda, and added `html.escape()` plus a lower temperature (`0.3`) so the AI strictly obeys the plain-text format.
 
 **Why this tool is useful for you specifically (2 sentences):**
-I regularly take rough, disorganized notes during 42 Amman projects and documentation reading, and this tool turns them into a consistent one-screen study sheet in seconds without inventing details I did not write. Having a built-in review question and a dedicated "Watch Out" section directly helps me prepare for live peer-evaluation defenses.
+I regularly take rough, disorganized notes during 42 Irbid projects and documentation reading, and this tool turns them into a consistent one-screen study sheet in seconds without inventing details I did not write. Having a built-in review question and a dedicated "Watch Out" section directly helps me prepare for live peer-evaluation defenses.

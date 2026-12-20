@@ -4,7 +4,7 @@
 Daily Focus Planner
 
 ## Context
-At the start of each day or before a project deadline at 42 Amman, I have a scattered list of coding exercises, peer evaluations, reading, and personal errands competing for my time. I need a quick way to turn a rough brain-dump of tasks and my available hours into a realistic, prioritized action plan without over-scheduling myself.
+At the start of each day or before a project deadline at 42 Irbid, I have a scattered list of coding exercises, peer evaluations, reading, and personal errands competing for my time. I need a quick way to turn a rough brain-dump of tasks and my available hours into a realistic, prioritized action plan without over-scheduling myself.
 
 ## Input
 A rough multi-line list of tasks the user wants to get done today (optionally including deadlines, estimated durations, and total available hours).

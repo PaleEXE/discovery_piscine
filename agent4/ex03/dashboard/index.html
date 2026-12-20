@@ -3,63 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PaleEXE &mdash; My AI Toolkit</title>
+    <title>PaleEXE &mdash; Personal AI Toolkit</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Atmospheric Background Voice Lines (Lady Geist) -->
+    <div class="voice-backdrop" aria-hidden="true">
+        <span class="voice-line vl-1">Oathkeeper demands his due.</span>
+        <span class="voice-line vl-2">Every bargain has its price.</span>
+        <span class="voice-line vl-3">Elegance is never an accident.</span>
+        <span class="voice-line vl-4">You owe me a soul.</span>
+        <span class="voice-line vl-5">Such a waste of good blood.</span>
+        <span class="voice-line vl-6">I didn&rsquo;t come here to lose.</span>
+        <span class="voice-line vl-7">Power is wasted on the timid.</span>
+        <span class="voice-line vl-8">Your life force suits me better.</span>
+        <span class="voice-line vl-9">Do try to keep up, darling.</span>
+        <span class="voice-line vl-10">A debt unpaid grows interest.</span>
+        <span class="voice-line vl-11">Beauty fades, unless you bargain.</span>
+        <span class="voice-line vl-12">Another soul for the ledger.</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="site-nav" aria-label="Toolkit navigation">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-sigil" aria-hidden="true"></span>
+                <span class="nav-title">Agentic 4x0</span>
+                <span class="nav-sep">&middot;</span>
+                <span class="nav-sub">42 Irbid</span>
+            </div>
+            <div class="nav-links">
+                <a href="#skills-collection" class="nav-link" data-target="skills-collection">Archive (VI)</a>
+                <a href="#tool-01" class="nav-link nav-link-active" data-target="tool-01">Tool 01</a>
+                <a href="#tool-02" class="nav-link" data-target="tool-02">Tool 02</a>
+                <span class="nav-identity">PaleEXE</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Aristocratic Header -->
     <header class="site-header">
         <div class="header-inner">
-            <p class="your-name">PaleEXE</p>
+            <div class="ornament-rule" aria-hidden="true">
+                <span class="rule-line"></span>
+                <span class="rule-diamond"></span>
+                <span class="rule-line"></span>
+            </div>
+
+            <p class="your-name">PaleEXE &middot; Discovery Piscine AI</p>
             <h1 class="dashboard-title">My AI Toolkit</h1>
             <p class="tagline">Two personal AI agents that distill raw study notes into review sheets and turn scattered daily tasks into realistic action plans.</p>
+
+            <div class="header-metrics">
+                <div class="metric-cell">
+                    <span class="metric-label">Specifications</span>
+                    <span class="metric-value">06</span>
+                </div>
+                <div class="metric-cell">
+                    <span class="metric-label">Personal Agents</span>
+                    <span class="metric-value">02</span>
+                </div>
+                <div class="metric-cell">
+                    <span class="metric-label">Architecture</span>
+                    <span class="metric-value">SKILLS.md &rarr; API &rarr; HUD</span>
+                </div>
+            </div>
         </div>
     </header>
 
-    <main class="container">
+    <!-- Main Structured Workspace -->
+    <main class="workspace">
 
-        <!-- SKILLS.md Collection -->
-        <section class="skills-section">
-            <h2 class="section-title">My SKILLS.md Collection</h2>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-tag">Journalist &middot; agent0/ex03/SKILLS.md</div>
-                    <p class="skill-desc">Tariq Al-Mansour persona for The Amman Byte — sharp, energetic local tech &amp; gaming coverage separating persona from event facts.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-tag">HR Recruiter &middot; agent1/ex03/SKILLS.md</div>
-                    <p class="skill-desc">Strict plain-text labeled candidate card format (CANDIDATE, SKILLS, VERDICT) with explicit "Not provided" fallback rules for ATS consistency.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-tag">Communications &middot; agent2/ex03/SKILLS.md</div>
-                    <p class="skill-desc">Instruction hierarchy combining ATS job-posting structure with Tariq's editorial style reference, plus clean English-to-French localization.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-tag">Sales &middot; agent3/ex03/SKILLS.md</div>
-                    <p class="skill-desc">Zero-invention personalized outreach emails grounded in real CRM data (clients.txt) with graceful uncertainty handling for missing fields.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-tag">Study Note Distiller &middot; task_01.md</div>
-                    <p class="skill-desc">Turns messy lecture and documentation notes into a structured plain-text study sheet with key concepts, pitfalls, and a self-test question.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-tag">Daily Focus Planner &middot; task_02.md</div>
-                    <p class="skill-desc">Converts a rough task brain-dump and available hours into a prioritized, deadline-aware schedule with honest overflow triage.</p>
-                </div>
+        <!-- Deep Burgundy Sidebar: SKILLS.md Collection -->
+        <aside class="skills-sidebar" id="skills-collection">
+            <div class="section-header">
+                <h2 class="section-title">SKILLS.md Collection</h2>
+                <span class="section-meta">VI Specifications</span>
             </div>
-        </section>
 
-        <!-- Tool Cards -->
-        <section class="tools-section">
-            <h2 class="section-title">My Tools</h2>
-            <div class="tools-grid">
-
-                <div class="tool-card" id="tool-01">
-                    <div class="tool-header">
-                        <span class="tool-number">Tool 01</span>
-                        <h3 class="tool-name">Study Note Distiller</h3>
+            <div class="skills-list">
+                <article class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-roman">I</span>
+                        <span class="skill-tag">Journalist &middot; agent0</span>
                     </div>
-                    <p class="tool-description">Distills raw, unstructured study notes into a one-screen plain-text study sheet with key concepts, pitfalls to watch out for, and a review question.</p>
+                    <p class="skill-desc">Tariq Al-Mansour persona for The Amman Byte &mdash; sharp, energetic local tech &amp; gaming coverage separating persona from event facts.</p>
+                </article>
+
+                <article class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-roman">II</span>
+                        <span class="skill-tag">HR Recruiter &middot; agent1</span>
+                    </div>
+                    <p class="skill-desc">Strict plain-text labeled candidate card format (CANDIDATE, SKILLS, VERDICT) with explicit "Not provided" fallback rules for ATS consistency.</p>
+                </article>
+
+                <article class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-roman">III</span>
+                        <span class="skill-tag">Communications &middot; agent2</span>
+                    </div>
+                    <p class="skill-desc">Instruction hierarchy combining ATS job-posting structure with Tariq's editorial style reference, plus clean English-to-French localization.</p>
+                </article>
+
+                <article class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-roman">IV</span>
+                        <span class="skill-tag">Sales &middot; agent3</span>
+                    </div>
+                    <p class="skill-desc">Zero-invention personalized outreach emails grounded in real CRM data (clients.txt) with graceful uncertainty handling for missing fields.</p>
+                </article>
+
+                <article class="skill-item skill-item-active">
+                    <div class="skill-top">
+                        <span class="skill-roman">V</span>
+                        <span class="skill-tag">Study Note Distiller &middot; task_01</span>
+                    </div>
+                    <p class="skill-desc">Turns messy lecture and documentation notes into a structured plain-text study sheet with key concepts, pitfalls, and a self-test question.</p>
+                </article>
+
+                <article class="skill-item skill-item-active">
+                    <div class="skill-top">
+                        <span class="skill-roman">VI</span>
+                        <span class="skill-tag">Daily Focus Planner &middot; task_02</span>
+                    </div>
+                    <p class="skill-desc">Converts a rough task brain-dump and available hours into a prioritized, deadline-aware schedule with honest overflow triage.</p>
+                </article>
+            </div>
+        </aside>
+
+        <!-- Primary Stage: Live Tool Output Cards -->
+        <section class="tools-stage" aria-label="Personal AI Tools">
+            <div class="section-header">
+                <h2 class="section-title">Personal Agent Tools</h2>
+                <span class="section-meta">Live Output Panels</span>
+            </div>
+
+            <div class="tools-stack">
+
+                <article class="tool-card" id="tool-01">
+                    <div class="tool-header">
+                        <div class="tool-header-top">
+                            <span class="tool-number">Tool 01</span>
+                            <span class="tool-script">tool_01.py</span>
+                        </div>
+                        <h3 class="tool-name">Study Note Distiller</h3>
+                        <p class="tool-description">Distills raw, unstructured study notes into a one-screen plain-text study sheet with key concepts, pitfalls to watch out for, and a review question.</p>
+                    </div>
                     <div class="tool-output">
                         <!-- TOOL_01_OUTPUT_START -->
         <p class="output-heading">TOPIC: AI Agent Workflow Basics</p>
@@ -74,14 +165,17 @@
         <p>What is the purpose of the instruction hierarchy in an AI agent’s prompt design?</p>
         <!-- TOOL_01_OUTPUT_END -->
                     </div>
-                </div>
+                </article>
 
-                <div class="tool-card" id="tool-02">
+                <article class="tool-card" id="tool-02">
                     <div class="tool-header">
-                        <span class="tool-number">Tool 02</span>
+                        <div class="tool-header-top">
+                            <span class="tool-number">Tool 02</span>
+                            <span class="tool-script">tool_02.py</span>
+                        </div>
                         <h3 class="tool-name">Daily Focus Planner</h3>
+                        <p class="tool-description">Turns a rough task list and your available hours into a realistic, prioritized action plan with a clear top priority and honest overflow triage.</p>
                     </div>
-                    <p class="tool-description">Turns a rough task list and your available hours into a realistic, prioritized action plan with a clear top priority and honest overflow triage.</p>
                     <div class="tool-output">
                         <!-- TOOL_02_OUTPUT_START -->
         <p class="output-heading">TOP PRIORITY: Walk through all 6 SKILLS.md files before peer evaluation (40 min) – must be done before the 8 pm defense.</p>
@@ -95,7 +189,7 @@
         <p class="output-item">- Build an optional 3rd AI tool for fun (2 hours) – does not fit in the available 3‑hour block.</p>
         <!-- TOOL_02_OUTPUT_END -->
                     </div>
-                </div>
+                </article>
 
             </div>
         </section>
@@ -103,8 +197,30 @@
     </main>
 
     <footer class="site-footer">
-        <p>Agentic 4x0 &mdash; Make It Yours &mdash; Discovery Piscine AI</p>
+        <p>Agentic 4x0 &mdash; Make It Yours &middot; PaleEXE &middot; 42 Irbid Discovery Piscine</p>
     </footer>
+
+    <script>
+        (function () {
+            const links = document.querySelectorAll(".nav-link[data-target]");
+            links.forEach(function (link) {
+                link.addEventListener("click", function (e) {
+                    const id = link.getAttribute("data-target");
+                    const target = document.getElementById(id);
+                    if (!target) return;
+                    e.preventDefault();
+                    links.forEach(function (l) { l.classList.remove("nav-link-active"); });
+                    link.classList.add("nav-link-active");
+                    document.querySelectorAll(".is-focused").forEach(function (el) {
+                        el.classList.remove("is-focused");
+                    });
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    target.classList.add("is-focused");
+                    setTimeout(function () { target.classList.remove("is-focused"); }, 1400);
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>

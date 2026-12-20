@@ -4,7 +4,7 @@
 Daily Focus Planner
 
 ## Context
-At the start of each day or before a project deadline at 42 Amman, I have a scattered list of coding exercises, peer evaluations, reading, and personal errands competing for my time. I need a quick way to turn a rough brain-dump of tasks and my available hours into a realistic, prioritized action plan without over-scheduling myself.
+At the start of each day or before a project deadline at 42 Irbid, I have a scattered list of coding exercises, peer evaluations, reading, and personal errands competing for my time. I need a quick way to turn a rough brain-dump of tasks and my available hours into a realistic, prioritized action plan without over-scheduling myself.
 
 ## Input
 A rough multi-line list of tasks the user wants to get done today (optionally including deadlines, estimated durations, and total available hours).
@@ -76,4 +76,4 @@ SYSTEM_PROMPT rules:
 In Exercise 01, I only described the task behavior and left path resolution, regex escaping, HTML escaping, and temperature unspecified, which forced a second iteration to fix bugs. For Exercise 02, I specified every technical edge case upfront (`os.path.abspath(__file__)`, `html.escape`, lambda in `re.sub`, `temperature = 0.3`, and both fallback rules), so `tool_02.py` worked cleanly on the first generation with zero code fixes needed.
 
 **How this tool complements the first one in your daily life (2 sentences):**
-Tool 01 turns raw study material into clean, reviewable knowledge sheets, while Tool 02 organizes my actual day into realistic time blocks so I finish my exercises and peer evaluations without over-scheduling. Together, they cover both halves of my weekly routine at 42 Amman: understanding what I learn and executing what I need to ship.
+Tool 01 turns raw study material into clean, reviewable knowledge sheets, while Tool 02 organizes my actual day into realistic time blocks so I finish my exercises and peer evaluations without over-scheduling. Together, they cover both halves of my weekly routine at 42 Irbid: understanding what I learn and executing what I need to ship.

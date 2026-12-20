@@ -4,7 +4,7 @@
 Study Note Distiller
 
 ## Context
-Every week during my studies and coding projects at 42 Amman, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those rough notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
+Every week during my studies and coding projects at 42 Irbid, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those rough notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
 
 ## Input
 A block of raw, unstructured study notes pasted or typed by the user (multi-line plain text covering a topic, lecture, technical concept, or project specification).
@@ -69,23 +69,25 @@ Requirements:
 It took 2 iterations to get `tool_01.py` working cleanly. In the first version, the script used a relative path `"dashboard/index.html"` that failed whenever I ran the script from a parent directory, and `re.sub` broke if the AI response contained backslashes; in the second iteration, I resolved `dashboard/index.html` relative to `os.path.dirname(os.path.abspath(__file__))`, wrapped the `re.sub` replacement in a lambda, and added `html.escape()` plus a lower temperature (`0.3`) so the AI strictly obeys the plain-text format.
 
 **Why this tool is useful for you specifically (2 sentences):**
-I regularly take rough, disorganized notes during 42 Amman projects and documentation reading, and this tool turns them into a consistent one-screen study sheet in seconds without inventing details I did not write. Having a built-in review question and a dedicated "Watch Out" section directly helps me prepare for live peer-evaluation defenses.
+I regularly take rough, disorganized notes during 42 Irbid projects and documentation reading, and this tool turns them into a consistent one-screen study sheet in seconds without inventing details I did not write. Having a built-in review question and a dedicated "Watch Out" section directly helps me prepare for live peer-evaluation defenses.
 
 ---
 ## Dashboard
 
 **Prompt used to generate the dashboard design:**
 ```text
-Based on the provided dashboard/index.html and dashboard/style.css base template (indigo #2d3a8c accent, #f5f6fb page background, #ffffff cards, #eef0fa soft highlight, Georgia serif title, and Helvetica Neue body), generate a complete populated dashboard for my Personal AI Toolkit (Agentic 4x0 at 42 Amman).
+Redesign dashboard/index.html and dashboard/style.css for my Personal AI Toolkit (Agentic 4x0 at 42 Irbid) using Valve's Deadlock — specifically Lady Geist — as the primary artistic reference: dark Victorian/gothic aristocratic elegance, occult sophistication, sharp rectangular edges, and restrained supernatural atmosphere (no bright neon, no external image assets).
 
-Content required:
-1. Header with my name (PaleEXE), title "My AI Toolkit", and a one-sentence tagline explaining that my two personal agents distill raw study notes into review sheets and turn scattered daily tasks into realistic action plans.
-2. A "My SKILLS.md Collection" section listing all 6 SKILLS.md files from this week — using the actual details from my previous projects (Journalist / Tariq Al-Mansour at The Amman Byte in agent0, HR Recruiter ATS candidate cards in agent1, Communications instruction hierarchy & French localization in agent2, Sales zero-invention CRM outreach in agent3, plus Study Note Distiller task_01.md and Daily Focus Planner task_02.md), each with its tag and a one-line description.
-3. Two tool cards side by side:
-   - Tool 01 ("Study Note Distiller") with the exact comment markers <!-- TOOL_01_OUTPUT_START --> and <!-- TOOL_01_OUTPUT_END --> inside .tool-output.
-   - Tool 02 ("Daily Focus Planner") with the exact comment markers <!-- TOOL_02_OUTPUT_START --> and <!-- TOOL_02_OUTPUT_END --> inside .tool-output.
-4. Keep the base template's CSS variables and layout intact, adding subtle styling for .skill-item cards, .output-heading, and .output-item so injected plain-text output from tool_01.py and tool_02.py is easy to read.
+Color system:
+- Deep Burgundy (#3B101D), Blood Red (#8F1D32), Crimson (#C02F46), Muted Rose (#A65C68), Near Black (#100D12), Dark Charcoal (#1B171D), Antique Gold (#B69A68), and Pale Ivory (#D8CBB9).
+
+Layout & components:
+1. Sticky gothic-inspired top navigation bar with understated crimson active indicators and my name (PaleEXE).
+2. Aristocratic header with subtle antique gold Victorian ornamental rule, serif heading "My AI Toolkit", one-sentence tagline, and structured metrics bar.
+3. Two-column workspace:
+   - Left deep-burgundy sidebar listing all 6 SKILLS.md files from this week (agent0 Journalist, agent1 HR Recruiter, agent2 Communications, agent3 Sales, plus task_01 and task_02) with Roman numerals and one-line descriptions.
+   - Right dark-charcoal stage with sharp rectangular Tool 01 ("Study Note Distiller") and Tool 02 ("Daily Focus Planner") cards featuring subtle antique gold corner accents, soft crimson hover glow, and exact injection markers <!-- TOOL_01_OUTPUT_START --> / <!-- TOOL_01_OUTPUT_END --> and <!-- TOOL_02_OUTPUT_START --> / <!-- TOOL_02_OUTPUT_END -->.
 ```
 
 **Final reflection:**
-This week I progressed from writing a single journalist persona prompt to building a complete personal AI toolkit backed by six structured `SKILLS.md` specifications, Python automation scripts, and a live local dashboard. Across the four earlier desks—journalism, HR recruiting, communications, and sales—I learned how personas, strict output formats, instruction hierarchies, and real external data turn unpredictable text generation into reliable software behavior. What surprised me most was how much of the engineering happens in the specification rather than the code: whenever a tool drifted or invented details, tightening one constraint or fallback rule in `SKILLS.md` fixed the problem immediately. It was also eye-opening to realize at the end that the pattern we practiced all week—a specification, real input data, a controlled AI call, and an automated action—is the exact foundation of an AI agent. Building `Study Note Distiller` and `Daily Focus Planner` for my own routine at 42 Amman made the concept immediately practical instead of theoretical. Going forward, I plan to keep using both tools before peer evaluations and project sprints, and whenever another repetitive task shows up in my workflow, I can write a fresh `SKILLS.md` and generate a dedicated agent for it in minutes.
+This week I progressed from writing a single journalist persona prompt to building a complete personal AI toolkit backed by six structured `SKILLS.md` specifications, Python automation scripts, and a live local dashboard. Across the four earlier desks—journalism, HR recruiting, communications, and sales—I learned how personas, strict output formats, instruction hierarchies, and real external data turn unpredictable text generation into reliable software behavior. What surprised me most was how much of the engineering happens in the specification rather than the code: whenever a tool drifted or invented details, tightening one constraint or fallback rule in `SKILLS.md` fixed the problem immediately. It was also eye-opening to realize at the end that the pattern we practiced all week—a specification, real input data, a controlled AI call, and an automated action—is the exact foundation of an AI agent. Building `Study Note Distiller` and `Daily Focus Planner` for my own routine at 42 Irbid made the concept immediately practical instead of theoretical. Going forward, I plan to keep using both tools before peer evaluations and project sprints, and whenever another repetitive task shows up in my workflow, I can write a fresh `SKILLS.md` and generate a dedicated agent for it in minutes.

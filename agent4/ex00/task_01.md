@@ -4,7 +4,7 @@
 Study Note Distiller
 
 ## Context
-Every week during my studies and coding projects at 42 Amman, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those raw notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
+Every week during my studies and coding projects at 42 Irbid, I take messy, unstructured notes from lectures, documentation, and peer discussions. I need a fast way to turn those raw notes into a clean, structured study sheet that I can review quickly before peer evaluations or exams.
 
 ## Input
 A block of raw, unstructured study notes pasted or typed by the user (multi-line plain text covering a topic, lecture, technical concept, or project specification).
