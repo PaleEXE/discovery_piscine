@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaleEXE &mdash; My AI Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="your-name">PaleEXE</p>
+            <h1 class="dashboard-title">My AI Toolkit</h1>
+            <p class="tagline">Two personal AI agents that distill raw study notes into review sheets and turn scattered daily tasks into realistic action plans.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SKILLS.md Collection -->
+        <section class="skills-section">
+            <h2 class="section-title">My SKILLS.md Collection</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-tag">Journalist &middot; agent0/ex03/SKILLS.md</div>
+                    <p class="skill-desc">Tariq Al-Mansour persona for The Amman Byte — sharp, energetic local tech &amp; gaming coverage separating persona from event facts.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-tag">HR Recruiter &middot; agent1/ex03/SKILLS.md</div>
+                    <p class="skill-desc">Strict plain-text labeled candidate card format (CANDIDATE, SKILLS, VERDICT) with explicit "Not provided" fallback rules for ATS consistency.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-tag">Communications &middot; agent2/ex03/SKILLS.md</div>
+                    <p class="skill-desc">Instruction hierarchy combining ATS job-posting structure with Tariq's editorial style reference, plus clean English-to-French localization.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-tag">Sales &middot; agent3/ex03/SKILLS.md</div>
+                    <p class="skill-desc">Zero-invention personalized outreach emails grounded in real CRM data (clients.txt) with graceful uncertainty handling for missing fields.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-tag">Study Note Distiller &middot; task_01.md</div>
+                    <p class="skill-desc">Turns messy lecture and documentation notes into a structured plain-text study sheet with key concepts, pitfalls, and a self-test question.</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-tag">Daily Focus Planner &middot; task_02.md</div>
+                    <p class="skill-desc">Converts a rough task brain-dump and available hours into a prioritized, deadline-aware schedule with honest overflow triage.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool Cards -->
+        <section class="tools-section">
+            <h2 class="section-title">My Tools</h2>
+            <div class="tools-grid">
+
+                <div class="tool-card" id="tool-01">
+                    <div class="tool-header">
+                        <span class="tool-number">Tool 01</span>
+                        <h3 class="tool-name">Study Note Distiller</h3>
+                    </div>
+                    <p class="tool-description">Distills raw, unstructured study notes into a one-screen plain-text study sheet with key concepts, pitfalls to watch out for, and a review question.</p>
+                    <div class="tool-output">
+                        <!-- TOOL_01_OUTPUT_START -->
+        <p class="output-heading">TOPIC: AI Agent Workflow Basics</p>
+        <p class="output-heading">KEY CONCEPTS:</p>
+        <p class="output-item">- An AI agent processes input data, follows a specification file (SKILLS.md), calls a model, and executes an action such as updating a file.</p>
+        <p class="output-item">- The system prompt sets the agent’s permanent role, output format, and rules; the user prompt supplies the specific task for that run.</p>
+        <p class="output-item">- Instruction hierarchy resolves conflicts by prioritizing higher‑level rules (e.g., structure overrides creative flair).</p>
+        <p class="output-item">- Multi‑agent systems coordinate several specialized agents in parallel or sequence to achieve a shared goal.</p>
+        <p class="output-heading">WATCH OUT:</p>
+        <p class="output-item">- Models may fabricate numbers or details if no explicit “do not invent” rule and no missing‑data fallback are provided.</p>
+        <p class="output-heading">QUICK REVIEW QUESTION:</p>
+        <p>What is the purpose of the instruction hierarchy in an AI agent’s prompt design?</p>
+        <!-- TOOL_01_OUTPUT_END -->
+                    </div>
+                </div>
+
+                <div class="tool-card" id="tool-02">
+                    <div class="tool-header">
+                        <span class="tool-number">Tool 02</span>
+                        <h3 class="tool-name">Daily Focus Planner</h3>
+                    </div>
+                    <p class="tool-description">Turns a rough task list and your available hours into a realistic, prioritized action plan with a clear top priority and honest overflow triage.</p>
+                    <div class="tool-output">
+                        <!-- TOOL_02_OUTPUT_START -->
+        <p class="output-heading">TOP PRIORITY: Walk through all 6 SKILLS.md files before peer evaluation (40 min) – must be done before the 8 pm defense.</p>
+        <p class="output-heading">SCHEDULE:</p>
+        <p class="output-item">1. Walk through all 6 SKILLS.md files (40 min)</p>
+        <p class="output-item">2. Test tool_01.py and tool_02.py live in ex03 (30 min, deadline 7:30 pm)</p>
+        <p class="output-item">3. Clean up browser tabs and desktop files (30 min)</p>
+        <p class="output-item">4. Read final reflection out loud once to practice (15 min)</p>
+        <p class="output-item">5. Peer evaluation defense (30 min)</p>
+        <p class="output-heading">DEFER OR DROP:</p>
+        <p class="output-item">- Build an optional 3rd AI tool for fun (2 hours) – does not fit in the available 3‑hour block.</p>
+        <!-- TOOL_02_OUTPUT_END -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 4x0 &mdash; Make It Yours &mdash; Discovery Piscine AI</p>
+    </footer>
+
+</body>
+</html>
