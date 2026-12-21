@@ -1,4 +1,6 @@
+import math
 import random
+import sys
 from collections import deque
 from copy import deepcopy
 from enum import Enum
@@ -58,14 +60,17 @@ class Board:
             print(*row)
 
     @staticmethod
-    def print_shortest_path(boards: list["Board"]) -> None:
+    def print_shortest_path(boards: list["Board"], is_shortest = False) -> None:
         if not boards:
             print("\nPuzzle is unsolvable!")
             return
 
         shortest = min(boards, key=lambda b: b.step)
 
-        print(f"Shortest path found: {shortest.step} moves\n")
+        if is_shortest:
+            print(f"\nShortest path found: {shortest.step} moves\n")
+        else:
+            print(f"\nSolution found in {shortest.step} steps.\n")
 
         curr = shortest
         path = []
@@ -81,14 +86,26 @@ class Board:
 
 
 class Puzzle:
-    def __init__(self, size: int = 3) -> None:
+    def __init__(self, size: int = 3, initial_nums: Optional[list[int]] = None) -> None:
+        if initial_nums is not None:
+            inferred_size = math.isqrt(len(initial_nums))
+            if inferred_size * inferred_size != len(initial_nums):
+                raise ValueError(
+                    "Input length must be a perfect square (e.g., 9 for 3x3)."
+                )
+            if sorted(initial_nums) != list(range(len(initial_nums))):
+                raise ValueError(
+                    f"Input must contain every number from 0 to {len(initial_nums) - 1} exactly once."
+                )
+            size = inferred_size
+            nums = initial_nums
+        else:
+            nums = list(range(size**2))
+            random.shuffle(nums)
+
         self.size = size
         self._seen: dict[str, Board] = {}
-
-        nums = list(range(size**2))
-        self.solution = "".join(str(num) for num in nums[1:]) + "0"
-
-        random.shuffle(nums)
+        self.solution = "".join(str(num) for num in range(1, size**2)) + "0"
 
         zero_index = nums.index(0)
         zero_pos = (zero_index // size, zero_index % size)
@@ -156,8 +173,10 @@ class Puzzle:
 
 
 if __name__ == "__main__":
-    Board.boards.clear()
+    initial_nums = None
+    if len(sys.argv) > 1 and sys.argv[1].strip():
+        initial_nums = [int(x) for x in sys.argv[1].split()]
 
-    puzzle = Puzzle(3)
+    puzzle = Puzzle(size=3, initial_nums=initial_nums)
     solutions = puzzle.solve(find_shortest=False)
     Board.print_shortest_path(solutions)
