@@ -33,7 +33,7 @@ class Board:
         Board.boards.append(self)
 
     def to_string(self) -> str:
-        return "".join(str(num) for row in self.grid for num in row)
+        return " ".join(str(num) for row in self.grid for num in row)
 
     def copy(self) -> "Board":
         return Board(deepcopy(self.grid), self.zero_pos, self.id, self.step + 1)
